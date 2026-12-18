@@ -1,0 +1,163 @@
+{
+  "storage": {
+    "sqlite_path": "data/feedback.db"
+  },
+  "bot": {
+    "session_ttl_seconds": 1800,
+    "redis_key_prefix": "sistema:feedback",
+    "child_greeting_image": "config/neppy.webp"
+  },
+  "consent": {
+    "version": "1.0",
+    "text": "🧒 <b>Детская ветка</b>\n\nЧтобы ребёнок мог оставить отзыв, подтвердите, пожалуйста, что вы являетесь его родителем или законным представителем и согласны на обработку обезличенного отзыва.\n\nМы не собираем имя, телефон и другие персональные данные ребёнка: в базе сохраняются только выбранные эмоции, причины и идентификатор пользователя MAX."
+  },
+  "labels": {
+    "author_type": {
+      "adult": "Взрослый",
+      "child": "Ребёнок"
+    },
+    "status": {
+      "new": "Новое",
+      "in_progress": "В работе",
+      "resolved": "Решено"
+    }
+  },
+  "rewards": {
+    "adult": {
+      "id": "10_points",
+      "label": "10 баллов лояльности"
+    },
+    "child": {
+      "id": "sticker",
+      "label": "Наклейка Нэппи"
+    }
+  },
+  "touchpoints": {
+    "reception": "Заезд",
+    "breakfast": "Завтрак",
+    "spa": "Спа",
+    "checkout": "Перед выездом",
+    "pool": "Бассейн",
+    "quest": "Квест",
+    "animation": "Анимация"
+  },
+  "tags": {
+    "like_breakfast": "Вкусный завтрак",
+    "like_clean": "Чистота",
+    "like_staff": "Персонал",
+    "like_spa": "Спа",
+    "like_view": "Вид из номера",
+    "like_quiet": "Тишина и спокойствие",
+    "improve_noise": "Шум",
+    "improve_queue": "Очередь",
+    "improve_food": "Питание",
+    "improve_temp": "Температура / микроклимат",
+    "improve_wifi": "Wi-Fi",
+    "tasty": "Было вкусно",
+    "new_friends": "Новые друзья",
+    "want_more": "Хочу ещё",
+    "fun_quest": "Интересный квест",
+    "fun_games": "Весёлые игры",
+    "boring": "Было скучно",
+    "cold_water": "Холодная вода",
+    "long_wait": "Долго ждал(а)",
+    "noisy": "Было шумно",
+    "not_tasty": "Невкусно"
+  },
+  "branches": {
+    "adult": {
+      "label": "Взрослый",
+      "touchpoints": [
+        "reception",
+        "breakfast",
+        "spa",
+        "checkout"
+      ],
+      "rating": [
+        {
+          "score": 1,
+          "label": "1 😡"
+        },
+        {
+          "score": 2,
+          "label": "2 🙁"
+        },
+        {
+          "score": 3,
+          "label": "3 😐"
+        },
+        {
+          "score": 4,
+          "label": "4 🙂"
+        },
+        {
+          "score": 5,
+          "label": "5 😊"
+        }
+      ],
+      "like_tags": [
+        "like_breakfast",
+        "like_clean",
+        "like_staff",
+        "like_spa",
+        "like_view",
+        "like_quiet"
+      ],
+      "improve_tags": [
+        "improve_noise",
+        "improve_queue",
+        "improve_food",
+        "improve_temp",
+        "improve_wifi"
+      ],
+      "comment_max_length": 700
+    },
+    "child": {
+      "label": "Ребёнок",
+      "touchpoints": [
+        "breakfast",
+        "pool",
+        "quest",
+        "animation"
+      ],
+      "emotions": [
+        {
+          "score": 3,
+          "label": "😊 Весело"
+        },
+        {
+          "score": 2,
+          "label": "😐 Нормально"
+        },
+        {
+          "score": 1,
+          "label": "😟 Грустно"
+        }
+      ],
+      "reasons": {
+        "3": [
+          "tasty",
+          "new_friends",
+          "fun_quest",
+          "fun_games",
+          "want_more"
+        ],
+        "2": [
+          "tasty",
+          "fun_quest",
+          "want_more",
+          "boring",
+          "long_wait",
+          "noisy"
+        ],
+        "1": [
+          "boring",
+          "cold_water",
+          "long_wait",
+          "noisy",
+          "not_tasty"
+        ]
+      }
+    }
+  }
+}
